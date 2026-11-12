@@ -63,3 +63,18 @@ def parse_firewall_log(line):
         "port":port,
         "bytes":int(fields["bytes"]),
     }
+"""authentication.log into an event dictionary or raise ValueError"""
+def parse_auth_line(line):
+    timestamp,event,fields = split_line(line)
+    if event not in AUTH_EVENTS:
+        raise ValueError(f"invalid event '{action}'")
+    check_required(fields,["user","src","host","method"])
+    check_ip(fields["src"],"src")
+    return {
+        "time":timestamp,
+        "event":event,
+        "user":fields["user"],
+        "src":fields["src"],
+        "host":fields["host"],
+        "method":fields["method"],
+    }
