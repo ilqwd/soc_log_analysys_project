@@ -67,7 +67,7 @@ def parse_firewall_log(line):
 def parse_auth_line(line):
     timestamp,event,fields = split_line(line)
     if event not in AUTH_EVENTS:
-        raise ValueError(f"invalid event '{action}'")
+        raise ValueError(f"unknown event '{event}'")
     check_required(fields,["user","src","host","method"])
     check_ip(fields["src"],"src")
     return {
