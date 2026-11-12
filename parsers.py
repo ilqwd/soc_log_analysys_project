@@ -38,7 +38,7 @@ def check_ip(value,field_name):
         raise ValueError(f"invalid IP address in {field_name}")
 
     """Turn on firewall.log line into an event dictionary or raise ValueError"""
-def parse_firewall_log(line):
+def parse_firewall_line(line):
     timestamp,action,fields = split_line(line)
     if action not in FIREWALL_ACTIONS:
         raise ValueError(f"invalid action: {action}")
