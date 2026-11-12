@@ -36,3 +36,30 @@ def check_ip(value,field_name):
         ipaddress.ip_address(value)
     except ValueError:
         raise ValueError(f"invalid IP address in {field_name}")
+
+    """Turn on firewall.log line into an event dictionary or raise ValueError"""
+def parse_firewall_log(line):
+    timestamp,action,fields = split_line(line)
+    if action not in FIREWALL_ACTIONS:
+        raise ValueError(f"invalid action: {action}")
+    check_required(fields,["src","dst","proto","port","bytes"])
+    check_ip(fields["src"],"src")
+    check_ip(fields["dst"],"dst")
+
+    if not fields["port"].isdigit():
+        raise ValueError(f"Port must be a number")
+    port = int(fields["port"])
+    if port > 65535:
+        raise ValueError(f"Out of Range.Port must be less than 65535!")
+    if not fields["bytes"].isdigit():
+        raise ValueError(f"Bytes must be a number")
+
+    return {
+        "time":timestamp,
+        "action":action,
+        "src":fields["src"],
+        "dst":fields["dst"],
+        "proto":fields["proto"],
+        "port":port,
+        "bytes":int(fields["bytes"]),
+    }
