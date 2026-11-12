@@ -1,0 +1,38 @@
+import ipaddress
+import sys
+from datetime import datetime
+
+TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
+FIREWALL_ACTIONS = {"ALLOWED","BLOCKED"}
+AUTH_EVENTS = {"LOGIN_SUCCESS","LOGIN_FAILED","ACCOUNT_LOCKED","LOGOUT"}
+
+"""spliting a raw line into timestamp,keyword and fields.
+Also rises valueerror if the line is too short or the stamp is invalid."""
+def split_line(line):
+    parts = line.split()
+    if len(parts) < 3:
+        raise ValueError
+    try:
+        timestamp = datetime.strptime(parts[0] + " " + parts[1],TIME_FORMAT)
+    except ValueError:
+        raise ValueError("invalid timestamp")
+
+    fields = {}
+    for part in parts[3:]:
+        if "=" in part:
+            key,value = part.split("=",1)
+            fields[key] = value
+    return timestamp,parts[2],fields
+
+"""Rising Value Error and naming every field that was missing"""
+def check_required(fields,required):
+    missing = [name for name in required if not fields.get(name)]
+    if missing:
+        raise ValueError("missing required fields: " + ",".join(missing))
+
+"""Rising error if ipv 4/6 is not a valid value"""
+def check_ip(value,field_name):
+    try:
+        ipaddress.ip_address(value)
+    except ValueError:
+        raise ValueError(f"invalid IP address in {field_name}")
