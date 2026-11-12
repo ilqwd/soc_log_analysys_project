@@ -78,3 +78,26 @@ def parse_auth_line(line):
         "host":fields["host"],
         "method":fields["method"],
     }
+
+"""read a log file and parse every line with parse_function.
+Blank lines will be ignored.If the file cannot be opened,program stops with a clear message instead of a trace back"""
+def load_log(path,parse_function):
+    events = []
+    skipped = []
+    try:
+        #error = replace
+        #the damaged lines - fails
+        with open(path,encoding="utf-8",errors="replace") as log_file:
+            for line_number,line in enumerate(log_file,start=1):
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    events.append(parse_function(line))
+                except ValueError as error:
+                    skipped.append({"line":line_number,"reason":str(error),"text":line[:70]})
+    except FileNotFoundError:
+        sys.exit(f"Log file not found: {path}"
+    except OSError as e:
+        sys.exit(f"Could not read {path}: {e}")
+    return events,skipped
