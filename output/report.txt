@@ -1,7 +1,7 @@
 ============================================================================
  SOC LOG INVESTIGATION REPORT
 ============================================================================
- Generated : 2026-11-28 21:52
+ Generated : 2026-11-28 21:54
  Inputs    : firewall.log, authentication.log, suspicious_ips.txt
  Period    : 2026-10-12 08:00 to 2026-10-17 07:59
  Rules     : brute force 10 | spray 3 accounts and 10 failures | scan 10
