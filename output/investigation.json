@@ -1,0 +1,444 @@
+{
+  "generated": "2026-11-28 21:52",
+  "inputs": {
+    "firewall": "firewall.log",
+    "auth": "authentication.log",
+    "watchlist": "suspicious_ips.txt"
+  },
+  "thresholds": {
+    "brute_force": 10,
+    "spray_users": 3,
+    "spray_failures": 10,
+    "scan_ports": 10,
+    "success_after": 5,
+    "success_window": 60,
+    "blocked": 20
+  },
+  "period": [
+    "2026-10-12 08:00:00",
+    "2026-10-17 07:59:11"
+  ],
+  "data_quality": {
+    "firewall_skipped": [
+      {
+        "line": 308,
+        "reason": "missing required fields: src,bytes",
+        "text": "2026-10-13 09:44:11 BLOCKED src= dst=10.0.0.8 proto=TCP port=22"
+      },
+      {
+        "line": 487,
+        "reason": "missing required fields: dst",
+        "text": "2026-10-14 11:00:00 ALLOWED src=192.168.1.24 dst= proto=TCP port=443 b"
+      },
+      {
+        "line": 623,
+        "reason": "invalid action: UNKNOWN",
+        "text": "2026-10-15 12:00:00 UNKNOWN src=192.168.1.14 dst=10.0.0.9 proto=TCP po"
+      },
+      {
+        "line": 633,
+        "reason": "invalid IP address in src",
+        "text": "2026-10-15 13:22:11 BLOCKED src=not_an_ip dst=10.0.0.9 proto=TCP port="
+      },
+      {
+        "line": 754,
+        "reason": "Port must be a number",
+        "text": "2026-10-16 08:00:00 ALLOWED src=192.168.1.12 dst=10.0.0.8 proto=TCP po"
+      },
+      {
+        "line": 898,
+        "reason": "invalid timestamp",
+        "text": "MALFORMED LINE - missing timestamp and fields"
+      },
+      {
+        "line": 899,
+        "reason": "invalid timestamp",
+        "text": "2026-10-14 BADTIME BLOCKED src=203.0.113.41 dst=10.0.0.9 proto=TCP por"
+      }
+    ],
+    "auth_skipped": [
+      {
+        "line": 249,
+        "reason": "missing required fields: user",
+        "text": "2026-10-14 09:00:00 LOGIN_FAILED user= src=198.51.100.88 host=web01 me"
+      },
+      {
+        "line": 424,
+        "reason": "invalid IP address in src",
+        "text": "2026-10-16 10:00:00 LOGIN_FAILED user=admin src=not_an_ip host=vpn01 m"
+      },
+      {
+        "line": 432,
+        "reason": "unknown event 'UNKNOWN'",
+        "text": "2026-10-16 11:30:00 UNKNOWN user=bob src=192.168.1.22 host=app01 metho"
+      },
+      {
+        "line": 518,
+        "reason": "invalid timestamp",
+        "text": "MALFORMED AUTH LINE"
+      },
+      {
+        "line": 519,
+        "reason": "invalid timestamp",
+        "text": "2026-10-15 BADTIME LOGIN_SUCCESS user=alice src=192.168.1.20 host=web0"
+      }
+    ],
+    "reasons": [
+      [
+        "invalid timestamp",
+        4
+      ],
+      [
+        "invalid IP address in src",
+        2
+      ],
+      [
+        "missing required fields: src,bytes",
+        1
+      ],
+      [
+        "missing required fields: dst",
+        1
+      ],
+      [
+        "invalid action: UNKNOWN",
+        1
+      ],
+      [
+        "Port must be a number",
+        1
+      ],
+      [
+        "missing required fields: user",
+        1
+      ],
+      [
+        "unknown event 'UNKNOWN'",
+        1
+      ]
+    ]
+  },
+  "firewall": {
+    "valid_events": 892,
+    "allowed": 522,
+    "blocked": 370,
+    "unique_source_ips": 202,
+    "top_blocked_ips": [
+      [
+        "203.0.113.55",
+        78
+      ],
+      [
+        "203.0.113.77",
+        23
+      ],
+      [
+        "198.51.100.77",
+        22
+      ],
+      [
+        "203.0.113.90",
+        20
+      ],
+      [
+        "192.168.1.34",
+        5
+      ]
+    ],
+    "top_targeted_ports": [
+      [
+        443,
+        104
+      ],
+      [
+        8080,
+        100
+      ],
+      [
+        80,
+        93
+      ],
+      [
+        993,
+        90
+      ],
+      [
+        123,
+        87
+      ]
+    ],
+    "top_blocked_ports": [
+      [
+        22,
+        80
+      ],
+      [
+        443,
+        39
+      ],
+      [
+        8080,
+        35
+      ],
+      [
+        80,
+        32
+      ],
+      [
+        53,
+        31
+      ]
+    ]
+  },
+  "auth": {
+    "valid_events": 514,
+    "login_success": 313,
+    "login_failed": 163,
+    "account_locked": 5,
+    "logout": 33,
+    "unique_source_ips": 113,
+    "top_failed_ips": [
+      [
+        "198.51.100.23",
+        46
+      ],
+      [
+        "203.0.113.55",
+        20
+      ],
+      [
+        "203.0.113.77",
+        17
+      ],
+      [
+        "192.168.1.20",
+        4
+      ],
+      [
+        "192.168.1.30",
+        3
+      ]
+    ],
+    "top_targeted_users": [
+      [
+        "admin",
+        52
+      ],
+      [
+        "svc_backup",
+        28
+      ],
+      [
+        "root",
+        15
+      ],
+      [
+        "bob",
+        14
+      ],
+      [
+        "carol",
+        14
+      ]
+    ],
+    "locked_users": [
+      [
+        "admin",
+        5
+      ]
+    ]
+  },
+  "ranked": [
+    {
+      "ip": "203.0.113.77",
+      "score": 100,
+      "level": "CRITICAL",
+      "findings": [
+        {
+          "ip": "203.0.113.77",
+          "type": "success_after_failures",
+          "evidence": "17 failed logins, then LOGIN_SUCCESS as 'admin' on vpn01 at 2026-10-12 14:51",
+          "mitre": "T1078"
+        },
+        {
+          "ip": "203.0.113.77",
+          "type": "allowed_after_blocked",
+          "evidence": "2 connection(s) ALLOWED after being blocked, first at 2026-10-12 13:14 (port(s) 80, 3389)",
+          "mitre": "-"
+        },
+        {
+          "ip": "203.0.113.77",
+          "type": "brute_force",
+          "evidence": "Brute force against: admin (17 failures in 48 min)",
+          "mitre": "T1110.001"
+        },
+        {
+          "ip": "203.0.113.77",
+          "type": "watchlist_login",
+          "evidence": "Watchlist IP logged in as 'admin' on vpn01 at 2026-10-12 14:51",
+          "mitre": "-"
+        },
+        {
+          "ip": "203.0.113.77",
+          "type": "many_blocked",
+          "evidence": "23 blocked connections (spread over 5 ports)",
+          "mitre": "-"
+        },
+        {
+          "ip": "203.0.113.77",
+          "type": "watchlist",
+          "evidence": "On the watchlist: 2 allowed connection(s), 1 successful login(s)",
+          "mitre": "-"
+        }
+      ],
+      "rank": 1
+    },
+    {
+      "ip": "203.0.113.55",
+      "score": 75,
+      "level": "HIGH",
+      "findings": [
+        {
+          "ip": "203.0.113.55",
+          "type": "allowed_after_blocked",
+          "evidence": "1 connection(s) ALLOWED after being blocked, first at 2026-10-16 09:29 (port(s) 8080)",
+          "mitre": "-"
+        },
+        {
+          "ip": "203.0.113.55",
+          "type": "brute_force",
+          "evidence": "Brute force against: admin (20 failures in 95 min)",
+          "mitre": "T1110.001"
+        },
+        {
+          "ip": "203.0.113.55",
+          "type": "many_blocked",
+          "evidence": "78 blocked connections (mostly port 22)",
+          "mitre": "-"
+        },
+        {
+          "ip": "203.0.113.55",
+          "type": "watchlist",
+          "evidence": "On the watchlist: 1 allowed connection(s), 0 successful login(s)",
+          "mitre": "-"
+        }
+      ],
+      "rank": 2
+    },
+    {
+      "ip": "198.51.100.23",
+      "score": 60,
+      "level": "HIGH",
+      "findings": [
+        {
+          "ip": "198.51.100.23",
+          "type": "password_spray",
+          "evidence": "46 failed logins across 4 accounts (admin, administrator, root, svc_backup); 5 ACCOUNT_LOCKED events recorded from this IP",
+          "mitre": "T1110.003"
+        },
+        {
+          "ip": "198.51.100.23",
+          "type": "brute_force",
+          "evidence": "Brute force against: root (15 failures in 90 min), svc_backup (14 failures in 82 min)",
+          "mitre": "T1110.001"
+        },
+        {
+          "ip": "198.51.100.23",
+          "type": "watchlist",
+          "evidence": "On the watchlist: 0 allowed connection(s), 0 successful login(s)",
+          "mitre": "-"
+        }
+      ],
+      "rank": 3
+    },
+    {
+      "ip": "198.51.100.77",
+      "score": 50,
+      "level": "HIGH",
+      "findings": [
+        {
+          "ip": "198.51.100.77",
+          "type": "allowed_after_blocked",
+          "evidence": "8 connection(s) ALLOWED after being blocked, first at 2026-10-12 17:28 (port(s) 53, 80, 443, 8080)",
+          "mitre": "-"
+        },
+        {
+          "ip": "198.51.100.77",
+          "type": "many_blocked",
+          "evidence": "22 blocked connections (spread over 4 ports)",
+          "mitre": "-"
+        },
+        {
+          "ip": "198.51.100.77",
+          "type": "watchlist",
+          "evidence": "On the watchlist: 8 allowed connection(s), 0 successful login(s)",
+          "mitre": "-"
+        }
+      ],
+      "rank": 4
+    },
+    {
+      "ip": "203.0.113.90",
+      "score": 40,
+      "level": "MEDIUM",
+      "findings": [
+        {
+          "ip": "203.0.113.90",
+          "type": "port_scan",
+          "evidence": "20 different ports contacted within 19 minutes",
+          "mitre": "T1046"
+        },
+        {
+          "ip": "203.0.113.90",
+          "type": "many_blocked",
+          "evidence": "20 blocked connections (spread over 20 ports)",
+          "mitre": "-"
+        },
+        {
+          "ip": "203.0.113.90",
+          "type": "watchlist",
+          "evidence": "On the watchlist: 0 allowed connection(s), 0 successful login(s)",
+          "mitre": "-"
+        }
+      ],
+      "rank": 5
+    },
+    {
+      "ip": "198.51.100.18",
+      "score": 30,
+      "level": "MEDIUM",
+      "findings": [
+        {
+          "ip": "198.51.100.18",
+          "type": "watchlist_login",
+          "evidence": "Watchlist IP logged in as 'svc_backup' on files01 at 2026-10-12 08:12",
+          "mitre": "-"
+        },
+        {
+          "ip": "198.51.100.18",
+          "type": "watchlist",
+          "evidence": "On the watchlist: 2 allowed connection(s), 1 successful login(s)",
+          "mitre": "-"
+        }
+      ],
+      "rank": 6
+    },
+    {
+      "ip": "203.0.113.12",
+      "score": 5,
+      "level": "LOW",
+      "findings": [
+        {
+          "ip": "203.0.113.12",
+          "type": "watchlist",
+          "evidence": "On the watchlist: 1 allowed connection(s), 0 successful login(s)",
+          "mitre": "-"
+        }
+      ],
+      "rank": 7
+    }
+  ],
+  "watchlist_not_seen": [
+    "192.0.2.44"
+  ]
+}
