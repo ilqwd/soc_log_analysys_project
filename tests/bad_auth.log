@@ -1,0 +1,8 @@
+2026-10-12 09:00:00 LOGIN_FAILED user=admin src=198.51.100.23 host=vpn01 method=password
+2026-10-12 09:01:00 LOGIN_SUCCESS user=alice src=192.168.1.20 host=web01 method=sso
+MALFORMED AUTH LINE
+2026-10-12 09:02:00 LOGIN_FAILED user= src=198.51.100.23 host=vpn01 method=password
+2026-10-12 09:03:00 PASSWORD_RESET user=bob src=192.168.1.22 host=app01 method=password
+2026-10-12 09:04:00 LOGIN_FAILED user=root src=not-an-ip host=vpn01 method=password
+2026-13-45 09:05:00 LOGIN_FAILED user=root src=198.51.100.23 host=vpn01 method=password
+2026-10-12 09:06:00 LOGIN_FAILED user=root src=198.51.100.23 host=vpn01
