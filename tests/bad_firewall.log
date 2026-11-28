@@ -1,0 +1,13 @@
+2026-10-12 08:00:00 BLOCKED src=203.0.113.55 dst=10.0.0.12 proto=TCP port=22 bytes=0
+2026-10-12 08:01:00 ALLOWED src=192.168.1.10 dst=10.0.0.8 proto=TCP port=443 bytes=1200
+this line is complete garbage
+2026-10-12 BADTIME BLOCKED src=203.0.113.55 dst=10.0.0.12 proto=TCP port=22 bytes=0
+2026-10-12 08:02:00 DROPPED src=203.0.113.55 dst=10.0.0.12 proto=TCP port=22 bytes=0
+2026-10-12 08:03:00 BLOCKED src= dst=10.0.0.12 proto=TCP port=22 bytes=0
+2026-10-12 08:04:00 BLOCKED src=999.1.1.1 dst=10.0.0.12 proto=TCP port=22 bytes=0
+2026-10-12 08:05:00 BLOCKED src=203.0.113.55 dst=10.0.0.12 proto=TCP port=99999 bytes=0
+2026-10-12 08:06:00 BLOCKED src=203.0.113.55 dst=10.0.0.12 proto=TCP port=ssh bytes=0
+2026-10-12 08:07:00 BLOCKED src=203.0.113.55 dst=10.0.0.12 proto=TCP port=22
+2026-10-12 08:07:30 BLOCKED src=203.0.113.55 dst=10.0.0.12 proto=XYZ port=22 bytes=0
+
+2026-10-12 08:08:00 BLOCKED
