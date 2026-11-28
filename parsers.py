@@ -6,8 +6,6 @@ TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 FIREWALL_ACTIONS = {"ALLOWED","BLOCKED"}
 AUTH_EVENTS = {"LOGIN_SUCCESS","LOGIN_FAILED","ACCOUNT_LOCKED","LOGOUT"}
 
-"""spliting a raw line into timestamp,keyword and fields.
-Also rises valueerror if the line is too short or the stamp is invalid."""
 def split_line(line):
     parts = line.split()
     if len(parts) < 3:
@@ -24,20 +22,17 @@ def split_line(line):
             fields[key] = value
     return timestamp,parts[2],fields
 
-"""Rising Value Error and naming every field that was missing"""
 def check_required(fields,required):
     missing = [name for name in required if not fields.get(name)]
     if missing:
         raise ValueError("missing required fields: " + ",".join(missing))
 
-"""Rising error if ipv 4/6 is not a valid value"""
 def check_ip(value,field_name):
     try:
         ipaddress.ip_address(value)
     except ValueError:
         raise ValueError(f"invalid IP address in {field_name}")
 
-    """Turn on firewall.log line into an event dictionary or raise ValueError"""
 def parse_firewall_line(line):
     timestamp,action,fields = split_line(line)
     if action not in FIREWALL_ACTIONS:
@@ -63,7 +58,7 @@ def parse_firewall_line(line):
         "port":port,
         "bytes":int(fields["bytes"]),
     }
-"""authentication.log into an event dictionary or raise ValueError"""
+
 def parse_auth_line(line):
     timestamp,event,fields = split_line(line)
     if event not in AUTH_EVENTS:
@@ -79,8 +74,6 @@ def parse_auth_line(line):
         "method":fields["method"],
     }
 
-"""read a log file and parse every line with parse_function.
-Blank lines will be ignored.If the file cannot be opened,program stops with a clear message instead of a trace back"""
 def load_log(path,parse_function):
     events = []
     skipped = []
@@ -97,7 +90,24 @@ def load_log(path,parse_function):
                 except ValueError as error:
                     skipped.append({"line":line_number,"reason":str(error),"text":line[:70]})
     except FileNotFoundError:
-        sys.exit(f"Log file not found: {path}"
+        sys.exit(f"Log file not found: {path}")
     except OSError as e:
         sys.exit(f"Could not read {path}: {e}")
     return events,skipped
+
+def load_watchlist(path):
+    watchlist = set()
+    try:
+        with open(path,encoding="utf-8") as ip_file:
+            for line in ip_file:
+                ip = line.strip()
+                if not ip or line.startswith("#"):
+                    continue
+                try:
+                    ipaddress.ip_address(ip)
+                    watchlist.add(ip)
+                except ValueError:
+                    print(f"WARNING | Ignoring invalid IP in watchlist: {ip}")
+    except OSError:
+        print(f"WARNING | Watchlist not loaded ({path}).Continuing without it!")
+    return watchlist
